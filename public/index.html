@@ -326,9 +326,9 @@ const lamps={};function lamp(id){lamps[id]=!lamps[id];const h=HS.find(x=>x.id===
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const far=[],dust=[],bokeh=[];
 {
- for(let i=0;i<70;i++)far.push({x:rnd(0,2048),y:rnd(0,1152),r:rnd(.6,1.5),vx:rnd(-.08,.08),vy:rnd(-.14,-.03),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff1d8'},$('#farDust'))});
- for(let i=0;i<46;i++){const u=Math.random(),v=Math.random();dust.push({u,v,r:rnd(.8,2.6),s:rnd(.0004,.0013),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff3d6'},$('#dust'))})}
- for(let i=0;i<9;i++)bokeh.push({x:rnd(-100,2150),y:rnd(0,1200),r:rnd(16,42),vx:rnd(-.12,.12),vy:rnd(-.18,-.05),o:rnd(.08,.2),ph:rnd(0,6),c:mk('circle',{r:1,fill:'url(#gBokeh)'},$('#bokeh'))});
+ for(let i=0;i<70;i++)far.push({x:rnd(0,2048),y:rnd(0,1152),r:rnd(.6,1.5),vx:rnd(-.05,.05),vy:rnd(-.08,-.02),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff1d8'},$('#farDust'))});
+ for(let i=0;i<46;i++){const u=Math.random(),v=Math.random();dust.push({u,v,r:rnd(.8,2.6),s:rnd(.00015,.0005),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff3d6'},$('#dust'))})}
+ for(let i=0;i<9;i++)bokeh.push({x:rnd(-100,2150),y:rnd(0,1200),r:rnd(16,42),vx:rnd(-.07,.07),vy:rnd(-.1,-.03),o:rnd(.08,.2),ph:rnd(0,6),c:mk('circle',{r:1,fill:'url(#gBokeh)'},$('#bokeh'))});
 }
 const B=[[1000,60],[1300,20],[1860,900],[1450,1110]];
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -351,7 +351,7 @@ function frame(t){
  }
  const lively=document.body.classList.contains('alive');
  far.forEach(d=>{d.x+=d.vx+Math.sin(t/3000+d.ph)*.05;d.y+=d.vy;if(d.y<-10){d.y=1160;d.x=rnd(0,2048)}if(d.x<-10)d.x=2058;if(d.x>2058)d.x=-10;d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.32:.2)*(.6+.4*Math.sin(t/900+d.ph)))});
- dust.forEach(d=>{d.v=(d.v+d.s*(lively?1.8:1))%1;const[x,y]=beamPt(d.u+Math.sin(t/2600+d.ph)*.04,d.v);d.c.setAttribute('cx',x);d.c.setAttribute('cy',y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.85:.5)*Math.sin(d.v*Math.PI)*(.7+.3*Math.sin(t/500+d.ph)))});
+ dust.forEach(d=>{d.v-=d.s*(lively?1.4:1);if(d.v<0)d.v+=1;const[x,y]=beamPt(d.u+Math.sin(t/2600+d.ph)*.04,d.v);d.c.setAttribute('cx',x);d.c.setAttribute('cy',y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.85:.5)*Math.sin(d.v*Math.PI)*(.7+.3*Math.sin(t/500+d.ph)))});
  bokeh.forEach(d=>{d.x+=d.vx;d.y+=d.vy;if(d.y<-60){d.y=1220;d.x=rnd(-100,2150)}d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',d.o*(.7+.3*Math.sin(t/2200+d.ph))*(lively?1.3:1))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
