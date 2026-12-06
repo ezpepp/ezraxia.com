@@ -155,6 +155,8 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
   <linearGradient id="gNeon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3df0" stop-opacity=".8"/><stop offset=".35" stop-color="#5b8cff" stop-opacity=".45"/><stop offset="1" stop-color="#3dfcff" stop-opacity="0"/></linearGradient>
   <linearGradient id="gPole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc9be"/><stop offset=".45" stop-color="#fffdf8"/><stop offset="1" stop-color="#bdb6aa"/></linearGradient>
   <radialGradient id="gBokeh"><stop offset="0" stop-color="#fff6e0" stop-opacity=".9"/><stop offset=".55" stop-color="#ffe2b0" stop-opacity=".45"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gShaft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gPane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbef" stop-opacity=".55"/><stop offset="1" stop-color="#ffe6b5" stop-opacity=".35"/></linearGradient>
   <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></linearGradient>
   <linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf" stop-opacity=".5"/><stop offset="1" stop-color="#ffb870" stop-opacity=".22"/></linearGradient>
   <clipPath id="winclip"><rect x="997" y="0" width="300" height="385"/></clipPath>
@@ -309,7 +311,7 @@ const FR=[[1363,18,1433,130],[1443,75,1491,148],[1358,135,1398,210],[1403,150,14
 const glow=(g,cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${g})"/>`;
 const HS=[
  {id:'closet',label:'Tessellation collection',hint:'Flip through my Parsons thesis',kind:'main',disc:'fashion',poly:[300,297,462,325,462,772,300,742],dot:[372,420],fx:`<polygon points="302,300 462,328 462,700 302,672" fill="url(#gDown)"/>`,act:()=>openBook()},
- {id:'bath',label:'Bathroom',hint:'Z Carpentry + my bathroom',kind:'main',disc:'interior',poly:R(510,110,840,790),dot:[700,330],fx:glow('gWarm',690,440,210,320),act:()=>openCase('bath')},
+ {id:'bath',label:'Bathroom',hint:'Z Carpentry + my bathroom',kind:'main',disc:'interior',poly:R(510,110,840,790),dot:[700,330],fx:`<ellipse cx="548" cy="258" rx="80" ry="140" fill="url(#gWarm)"/><polygon points="568,168 573,352 830,700 690,708" fill="url(#gShaft)"/><polygon points="640,640 760,620 830,690 700,712" fill="#fff2d2" opacity=".22"/><polygon points="525,165 572,163 572,352 525,355" fill="url(#gPane)"/>`,act:()=>openCase('bath')},
  {id:'peg',label:'Pegboard',hint:'My tools',kind:'egg',disc:'making',poly:R(855,110,1000,365),dot:[925,240],fx:glow('gWarm',928,240,110,150),act:()=>egg('peg','Egg found: every tool on this board has a story. Add yours here.')},
  {id:'printer',label:'3D printer',hint:'See models I printed',kind:'main',disc:'making',poly:R(880,355,1037,548),dot:[958,400],fx:glow('gOrange',958,450,120,105)+`<rect class="flick" x="962" y="450" width="26" height="40" fill="#ffcf6b" opacity=".55"/>`,act:()=>openModels()},
  {id:'window',label:'Window',hint:'Climb out to the rooftop',kind:'main',disc:'paths',poly:R(990,0,1302,388),dot:[1150,120],fx:glow('gWarm',1150,200,220,260),act:()=>travel('roof')},
