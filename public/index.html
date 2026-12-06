@@ -50,13 +50,10 @@ body.win #winFront{opacity:1}
 #squirrel{animation:sqmove 22s ease-in-out infinite}
 #sqhead{transform-box:fill-box;transform-origin:center;animation:sqlook 22s steps(1) infinite}
 body.wall #cat{animation:climb 3.2s ease-in-out infinite}
-@keyframes sqmove{0%,26%{opacity:1;transform:translate(1084px,232px) rotate(0) scale(1.25)}31%{transform:translate(1080px,196px) rotate(-55deg) scale(1.25)}38%{transform:translate(1074px,140px) rotate(-62deg) scale(1.25)}44%{opacity:1;transform:translate(1070px,100px) rotate(-62deg) scale(1.25)}47%,66%{opacity:0;transform:translate(1068px,70px) rotate(-62deg) scale(1.25)}68%{opacity:1;transform:translate(1070px,100px) rotate(118deg) scale(1.25)}75%{transform:translate(1080px,190px) rotate(110deg) scale(1.25)}79%{transform:translate(1084px,232px) rotate(0) scale(1.25)}100%{opacity:1;transform:translate(1084px,232px) rotate(0) scale(1.25)}}
+@keyframes sqmove{0%,26%{opacity:1;transform:translate(1082px,284px) rotate(0) scale(1.2)}31%{transform:translate(1080px,250px) rotate(-60deg) scale(1.2)}38%{transform:translate(1076px,200px) rotate(-64deg) scale(1.2)}44%{opacity:1;transform:translate(1072px,160px) rotate(-64deg) scale(1.2)}47%,66%{opacity:0;transform:translate(1070px,125px) rotate(-64deg) scale(1.2)}68%{opacity:1;transform:translate(1072px,160px) rotate(116deg) scale(1.2)}75%{transform:translate(1080px,250px) rotate(110deg) scale(1.2)}79%{transform:translate(1082px,284px) rotate(0) scale(1.2)}100%{opacity:1;transform:translate(1082px,284px) rotate(0) scale(1.2)}}
 @keyframes sqlook{0%{transform:none}7%{transform:scaleX(-1)}13%{transform:none}18%{transform:scaleX(-1)}22%{transform:none}84%{transform:scaleX(-1)}90%{transform:none}95%{transform:scaleX(-1)}}
-@keyframes climb{0%{opacity:0;transform:translate(1962px,900px) scale(1.3)}10%{opacity:1}50%{transform:translate(1958px,520px) scale(1.3)}85%{opacity:1;transform:translate(1964px,180px) scale(1.3)}100%{opacity:0;transform:translate(1964px,110px) scale(1.3)}}
+@keyframes climb{0%{opacity:0;transform:translate(1958px,930px) scale(1.25)}10%{opacity:1}50%{transform:translate(1954px,560px) scale(1.25)}85%{opacity:1;transform:translate(1960px,200px) scale(1.25)}100%{opacity:0;transform:translate(1960px,130px) scale(1.25)}}
 .flick{animation:flick 1.8s steps(2) infinite}
-#kioskArt,#closetArt{filter:brightness(.74) saturate(.85);transition:filter .5s}
-body.alive #kioskArt,body.alive #closetArt{filter:brightness(.88)}
-body.ks #kioskArt,body.cl #closetArt{filter:none}
 #spkShade{opacity:.34;transition:opacity .5s}
 body.alive #spkShade{opacity:.18}
 body.spk #spkShade{opacity:0}
@@ -139,16 +136,16 @@ body.spk .wave.w2{animation-delay:.7s}
 .phone{width:56px;height:96px;border:3px solid var(--ink);border-radius:12px;margin:0 auto;animation:turn 2.4s ease-in-out infinite}
 @keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (max-width:760px){.brand span{display:none}.bottom .pill{padding:7px 12px;min-height:36px;font-size:13px}}
-body.still *{animation:none!important;transition-duration:.01ms!important}body.still #squirrel{transform:translate(1084px,232px) scale(1.25)}body.still.wall #cat{opacity:1;transform:translate(1960px,320px) scale(1.3)}
+body.still *{animation:none!important;transition-duration:.01ms!important}body.still #squirrel{transform:translate(1082px,284px) scale(1.2)}body.still.wall #cat{opacity:1;transform:translate(1956px,360px) scale(1.25)}
 </style>
 </head>
 <body>
 
 <div id="stage">
-<svg id="scene" viewBox="-220 -110 2488 1372" preserveAspectRatio="xMidYMid slice" aria-label="Ez's studio: workshop, desk, closet and bathroom">
+<svg id="scene" viewBox="-190 -110 2380 1474" preserveAspectRatio="xMidYMid slice" aria-label="Ez's studio: workshop, desk, closet and bathroom">
 <defs>
-  <filter id="soft" filterUnits="userSpaceOnUse" x="-50" y="-50" width="2148" height="1252"><feGaussianBlur stdDeviation="12"/></filter>
-  <mask id="litmask" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1152"><rect width="2048" height="1152" fill="#000"/><g id="maskg" filter="url(#soft)"></g></mask>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="-50" y="-50" width="2100" height="1354"><feGaussianBlur stdDeviation="12"/></filter>
+  <mask id="litmask" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1254"><rect width="2000" height="1254" fill="#000"/><g id="maskg" filter="url(#soft)"></g></mask>
   <radialGradient id="gRing"><stop offset=".45" stop-color="#bfe0ff" stop-opacity="0"/><stop offset=".72" stop-color="#bfe0ff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe0ff" stop-opacity="0"/></radialGradient>
   <radialGradient id="gGreen"><stop offset="0" stop-color="#47e08f" stop-opacity=".7"/><stop offset="1" stop-color="#47e08f" stop-opacity="0"/></radialGradient>
   <radialGradient id="gOrange"><stop offset="0" stop-color="#ffab3d" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
@@ -161,21 +158,14 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
   <linearGradient id="gPane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbef" stop-opacity=".55"/><stop offset="1" stop-color="#ffe6b5" stop-opacity=".35"/></linearGradient>
   <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></linearGradient>
   <linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf" stop-opacity=".5"/><stop offset="1" stop-color="#ffb870" stop-opacity=".22"/></linearGradient>
-  <clipPath id="winclip"><rect x="997" y="0" width="300" height="385"/></clipPath>
-  <linearGradient id="gCubby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a34"/><stop offset=".5" stop-color="#6e634a"/><stop offset="1" stop-color="#8d7656"/></linearGradient>
-  <linearGradient id="gCloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
-  <clipPath id="cubby"><polygon points="300,297 462,325 462,772 300,742"/></clipPath>
-  <clipPath id="pouf"><path d="M284 662C288 646 318 640 344 640C372 640 398 646 402 662L401 774C390 784 300 784 288 774Z"/></clipPath>
-  <clipPath id="sashClip"><polygon points="997,90 1300,30 1300,400 997,400"/></clipPath>
-  <clipPath id="railL"><polygon points="1016,368 1150,364 1150,390 1016,396"/></clipPath>
-  <clipPath id="railR"><polygon points="1165,370 1292,336 1292,358 1165,394"/></clipPath>
-  <clipPath id="plants"><polygon points="1030,345 1085,333 1124,348 1128,402 1028,402"/><polygon points="1000,355 1062,370 1062,402 1000,402"/><polygon points="1183,330 1235,313 1268,333 1268,248 1300,228 1312,236 1312,404 1183,404"/></clipPath>
+  <clipPath id="winclip"><polygon points="1003,40 1300,0 1300,440 1003,440"/></clipPath>
+  <clipPath id="sashClip"><polygon points="1003,122 1300,62 1300,440 1003,440"/></clipPath>
 </defs>
 <g id="world">
-  <rect x="-400" y="-300" width="2848" height="1752" fill="#000"/>
-  <image href="dim.jpg" width="2048" height="1152"/>
-  <image id="alive" href="lit.jpg" width="2048" height="1152"/>
-  <image href="lit.jpg" width="2048" height="1152" mask="url(#litmask)"/>
+  <rect x="-500" y="-400" width="3000" height="2054" fill="#000"/>
+  <image href="dim.jpg" width="2000" height="1254"/>
+  <image id="alive" href="lit.jpg" width="2000" height="1254"/>
+  <image href="lit.jpg" width="2000" height="1254" mask="url(#litmask)"/>
   <g clip-path="url(#winclip)">
     <g clip-path="url(#sashClip)"><g id="squirrel">
       <path d="M-6 10C-32 8-36-26-14-32-1-36 3-20-8-16-17-13-16-4-6 0Z" fill="#a9562a"/>
@@ -184,7 +174,7 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
       <g id="sqhead"><circle cx="10" cy="-10" r="7.5" fill="#b8642e"/><path d="M6-16 8-24 12-16Z" fill="#a9562a"/><circle cx="13" cy="-11" r="1.6" fill="#1a0f08"/><circle cx="16.6" cy="-9" r="1.1" fill="#3a2010"/></g>
     </g></g>
     <g id="sashes" clip-path="url(#sashClip)">
-    <g class="sash" id="sashL"><g transform="matrix(150 -25 0 228 1000 182)">
+    <g class="sash" id="sashL"><g transform="matrix(138 -35 0 190 1007 247)">
       <rect x=".07" y=".05" width=".86" height=".9" fill="#fff" opacity=".07"/>
       <polygon points=".2,.05 .38,.05 .16,.95 .07,.95 .07,.5" fill="#fff" opacity=".1"/>
       <rect width="1" height=".05" fill="#d9dccf"/><rect y=".95" width="1" height=".05" fill="#cdd1c3"/>
@@ -193,43 +183,7 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
     </g></g>
     </g>
   </g>
-  <g id="winFront" aria-hidden="true">
-    <g clip-path="url(#railL)"><image href="lit.jpg" width="2048" height="1152" transform="translate(0 22)"/></g>
-    <g clip-path="url(#plants)"><image href="lit.jpg" width="2048" height="1152"/></g>
-  </g>
-  <g id="speaker" aria-hidden="true">
-    <polygon points="1804,614 1888,628 1888,730 1804,703" fill="#6a6a55"/>
-    <polygon points="1804,614 1888,628 1888,640 1804,626" fill="#4c4c3d" opacity=".7"/>
-    <polygon points="1803,624 1812,631 1812,701 1803,694" fill="#5e3a20"/>
-    <polygon points="1803,624 1812,631 1869,647 1860,640" fill="#b98352"/>
-    <g transform="matrix(57 16 0 69 1812 631)">
-      <rect width="1" height="1" fill="#8f5a32"/>
-      <rect width="1" height=".035" fill="#cf9a68"/>
-      <rect x=".1" y=".08" width=".8" height=".84" fill="#2b2724"/>
-      <circle cx=".5" cy=".27" r=".13" fill="#4a433c"/>
-      <circle cx=".5" cy=".27" r=".09" fill="#171411"/>
-      <circle cx=".47" cy=".24" r=".025" fill="#8d847a"/>
-      <g id="woofer"><circle cx=".5" cy=".63" r=".26" fill="#4a433c"/><circle cx=".5" cy=".63" r=".21" fill="#171411"/><circle cx=".5" cy=".63" r=".075" fill="#3d3630"/><circle cx=".47" cy=".6" r=".03" fill="#8d847a"/></g>
-      <circle cx=".5" cy=".955" r=".02" fill="#7dffbf"/>
-    </g>
-    <polygon id="spkShade" points="1803,614 1888,628 1888,730 1803,703" fill="#120a04"/>
-  </g>
-  <g id="kioskArt" aria-hidden="true">
-    <ellipse cx="1606" cy="1122" rx="92" ry="22" fill="#1a0f06" opacity=".32"/>
-    <ellipse cx="1575" cy="1117" rx="62" ry="20" fill="#b9b2a6"/>
-    <ellipse cx="1575" cy="1110" rx="62" ry="20" fill="#f3efe7"/>
-    <ellipse cx="1560" cy="1106" rx="34" ry="9" fill="#fffdf8" opacity=".8"/>
-    <rect x="1569" y="924" width="13" height="186" fill="url(#gPole)"/>
-    <ellipse cx="1575.5" cy="1109" rx="10" ry="3.5" fill="#d6d0c6"/>
-    <polygon points="1493,815 1500,820 1650,862 1643,857" fill="#fbf8f2"/>
-    <polygon points="1493,815 1500,820 1500,912 1493,907" fill="#b8b2a7"/>
-    <g transform="matrix(150 42 0 92 1500 820)">
-      <rect width="1" height="1" fill="#efebe3"/>
-      <image href="screen.jpg" x=".035" y=".055" width=".93" height=".89" preserveAspectRatio="none"/>
-      <polygon points=".035,.055 .45,.055 .2,.945 .035,.945" fill="#fff" opacity=".12"/>
-    </g>
-  </g>
-  <polygon id="beam" points="1000,60 1300,20 1860,900 1450,1110" fill="url(#gBeam)"/>
+  <polygon id="beam" points="1005,70 1300,30 1880,1060 1420,1200" fill="url(#gBeam)"/>
   <g id="fx"></g>
   <g id="farDust"></g>
   <g id="dust"></g>
@@ -263,32 +217,34 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script>
 {
-const NS='http://www.w3.org/2000/svg',W=2048,H=1152;
+const NS='http://www.w3.org/2000/svg',W=2000,H=1254;
 let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{const m=localStorage.getItem('motion');if(m)reduce=m==='off'}catch(e){}
 document.body.classList.toggle('still',reduce);
 const R=(x,y,x2,y2)=>[x,y,x2,y,x2,y2,x,y2];
-const FR=[[1363,18,1433,130],[1443,75,1491,148],[1358,135,1398,210],[1403,150,1448,225],[1450,165,1493,240],[1428,240,1468,305],[1475,255,1518,322],[1503,120,1698,300],[1538,272,1583,342],[1610,295,1656,365],[1660,312,1706,382],[1711,250,1758,330]];
+const FR=[[1373,108,1421,262],[1432,103,1500,213],[1510,90,1712,206],[1446,213,1490,262],[1414,265,1494,372],[1501,320,1580,402],[1703,258,1782,332],[1640,350,1702,422],[1711,330,1781,444]];
+const ART=['Lucky banner','Tessellation study','Parade painting','Tessellation tile','Vest sketch','Floral print','Great Wave study','Poster','Night painting'];
 const glow=(g,cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${g})"/>`;
 const HS=[
- {id:'closet',label:'Tessellation collection',hint:'Flip through my Parsons thesis',kind:'main',disc:'fashion',poly:[272,304,462,322,461,848,272,820],dot:[366,455],fx:`<polygon points="274,306 461,324 461,580 274,560" fill="url(#gDown)" opacity=".38"/>`,act:()=>openBook()},
- {id:'bath',label:'Bathroom',hint:'Z Carpentry + my bathroom',kind:'main',disc:'interior',poly:R(510,110,840,790),dot:[700,330],fx:`<ellipse cx="548" cy="258" rx="80" ry="140" fill="url(#gWarm)"/><polygon points="568,168 573,352 830,700 690,708" fill="url(#gShaft)"/><polygon points="640,640 760,620 830,690 700,712" fill="#fff2d2" opacity=".22"/><polygon points="525,165 572,163 572,352 525,355" fill="url(#gPane)"/>`,act:()=>openCase('bath')},
- {id:'peg',label:'Pegboard',hint:'My tools',kind:'egg',disc:'making',poly:R(855,110,1000,365),dot:[925,240],fx:glow('gWarm',928,240,110,150),act:()=>egg('peg','Egg found: every tool on this board has a story. Add yours here.')},
- {id:'printer',label:'3D printer',hint:'See models I printed',kind:'main',disc:'making',poly:R(880,355,1037,548),dot:[958,400],fx:glow('gOrange',958,450,120,105)+`<rect class="flick" x="962" y="450" width="26" height="40" fill="#ffcf6b" opacity=".55"/>`,act:()=>openModels()},
- {id:'window',label:'Window',hint:'Climb out to the rooftop',kind:'main',disc:'paths',poly:R(990,0,1302,388),dot:[1150,120],fx:glow('gWarm',1150,200,220,260),act:()=>travel('roof')},
- {id:'photo',label:'Team photo',hint:'Who are these people?',kind:'egg',disc:'life',poly:R(1503,25,1698,118),dot:[1600,60],fx:glow('gWarm',1600,70,130,70),act:()=>egg('photo','Egg found: the story behind this photo goes here.')},
- ...FR.map((f,i)=>({id:'art'+i,label:i===7?'Landscape painting':'Drawing '+(i+1),hint:'Click to bring it forward',kind:i?'none':'egg',disc:'illustration',poly:R(...f),dot:i?null:[1398,60],fx:glow('gWarm',(f[0]+f[2])/2,f[1]+6,(f[2]-f[0])*.9,(f[3]-f[1])*.7),act:()=>openArt(i)})),
- {id:'monL',label:'Main monitor',hint:'Shake Shack design system + AI tool',kind:'main',disc:'product',poly:R(1418,310,1593,470),dot:[1505,335],fx:glow('gRing',1505,392,160,140),act:()=>openCase('monL')},
- {id:'laptop',label:'Laptop',hint:'Next case study, coming soon',kind:'main',disc:'product',poly:R(1333,400,1433,498),dot:[1383,425],fx:glow('gRing',1383,448,90,78),act:()=>openCase('laptop')},
- {id:'monR',label:'Second monitor',hint:'AI workflows',kind:'main',disc:'product',poly:R(1593,365,1750,510),dot:[1672,390],fx:glow('gRing',1672,438,140,125),act:()=>openCase('monR')},
- {id:'tablet',label:'Shake Shack kiosk',hint:'Kiosk ordering work',kind:'main',disc:'product',poly:R(1678,500,1785,600),dot:[1731,520],fx:glow('gGreen',1731,550,110,85),act:()=>openCase('tablet')},
- {id:'shelf',label:'Bookshelf',hint:'Roundtable, by subject',kind:'main',disc:'product',poly:R(1788,260,1895,880),dot:[1840,330],fx:glow('gWarm',1842,600,100,300),act:()=>openCase('shelf')},
- {id:'lampS',label:'Lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(1828,422,1892,498),fx:glow('gWarm',1860,458,90,80),act:()=>lamp('lampS')},
- {id:'speaker',label:'Speaker',hint:'Dusk: AI artist dashboard',kind:'main',disc:'product',poly:[1803,614,1888,628,1888,730,1803,703],dot:[1846,664],fx:glow('gGreen',1846,668,95,85)+'<ellipse class="wave" cx="1846" cy="668" rx="52" ry="58"/><ellipse class="wave w2" cx="1846" cy="668" rx="52" ry="58"/>',act:()=>openProto(DUSK,'Dusk: AI artist dashboard')},
- {id:'kiosk',label:'MenuSifu kiosk',hint:'Kiosk redesign for 6,000+ cafés',kind:'main',disc:'product',poly:[1488,810,1658,858,1658,962,1645,1140,1505,1140,1488,918],dot:[1575,884],fx:glow('gWarm',1575,888,120,90),act:()=>openProto(MENUSIFU,'MenuSifu kiosk redesign')},
- {id:'wall',label:'Climbing wall',hint:'Climb up to the game room',kind:'main',disc:'paths',poly:[1900,92,2024,112,2024,922,1916,905],dot:[1962,330],fx:`<polygon points="1875,0 2048,0 2048,950 1885,950" fill="url(#gNeon)"/><rect x="1890" y="72" width="150" height="12" fill="#3dfcff" opacity=".6"/>`,act:()=>travel('game')},
- {id:'bench',label:'Workbench',hint:'How this site was made',kind:'main',disc:'making',poly:R(815,700,1412,1092),dot:[1100,770],fx:glow('gWarm',1100,800,310,170),act:()=>openCase('bench')},
- {id:'lampC',label:'Floor lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(360,888,442,972),fx:glow('gWarm',401,930,110,95),act:()=>lamp('lampC')}
+ {id:'closet',label:'Tessellation collection',hint:'Flip through my Parsons thesis',kind:'main',disc:'fashion',poly:[252,350,450,395,450,830,252,800],dot:[352,480],fx:`<polygon points="254,352 448,397 448,620 254,590" fill="url(#gDown)" opacity=".38"/>`,act:()=>openBook()},
+ {id:'catbed',label:'Cat bed',hint:'Whose bed is this?',kind:'egg',disc:'life',poly:R(258,665,410,848),dot:[334,700],fx:glow('gWarm',334,760,95,90),act:()=>egg('catbed','Egg found: this pumpkin bed belongs to the cats. Io, Spike, Twig, Junior and Peach have all napped in a spot like this.')},
+ {id:'bath',label:'Bathroom',hint:'Z Carpentry + my bathroom',kind:'main',disc:'interior',poly:R(500,150,850,860),dot:[690,320],fx:`<ellipse cx="550" cy="315" rx="80" ry="140" fill="url(#gWarm)"/><polygon points="588,205 590,425 850,820 700,840" fill="url(#gShaft)"/><polygon points="610,740 760,720 850,810 690,840" fill="#fff2d2" opacity=".2"/><polygon points="512,205 588,200 588,425 512,428" fill="url(#gPane)"/>`,act:()=>openCase('bath')},
+ {id:'peg',label:'Pegboard',hint:'My tools',kind:'egg',disc:'making',poly:R(845,170,1000,420),dot:[920,250],fx:glow('gWarm',922,290,110,150),act:()=>egg('peg','Egg found: every tool on this board has a story. Add yours here.')},
+ {id:'printer',label:'3D printer',hint:'See models I printed',kind:'main',disc:'making',poly:R(872,410,1002,602),dot:[935,460],fx:glow('gOrange',940,520,120,105)+`<rect class="flick" x="957" y="505" width="24" height="40" fill="#ffcf6b" opacity=".55"/>`,act:()=>openModels()},
+ {id:'window',label:'Window',hint:'Climb out to the rooftop',kind:'main',disc:'paths',poly:R(1003,40,1300,440),dot:[1215,150],fx:glow('gWarm',1150,240,220,260),act:()=>travel('roof')},
+ {id:'poem',label:'Butterfly dream',hint:'Zhuangzi',kind:'egg',disc:'life',poly:R(1510,206,1694,352),dot:[1600,280],fx:glow('gWarm',1600,280,120,95),act:()=>egg('poem','Egg found: Zhuangzi dreamt he was a butterfly. Or was the butterfly dreaming of him?')},
+ ...FR.map((f,i)=>({id:'art'+i,label:ART[i],hint:'Click to bring it forward',kind:i===2?'egg':'none',disc:'illustration',poly:R(...f),dot:i===2?[1611,148]:null,fx:glow('gWarm',(f[0]+f[2])/2,(f[1]+f[3])/2,(f[2]-f[0])*.85,(f[3]-f[1])*.75),act:()=>openArt(i)})),
+ {id:'monL',label:'Main monitor',hint:'Shake Shack design system + AI tool',kind:'main',disc:'product',poly:R(1415,370,1597,560),dot:[1505,400],fx:glow('gRing',1506,450,165,145),act:()=>openCase('monL')},
+ {id:'laptop',label:'Laptop',hint:'Next case study, coming soon',kind:'main',disc:'product',poly:R(1335,460,1437,560),dot:[1386,485],fx:glow('gRing',1386,505,90,78),act:()=>openCase('laptop')},
+ {id:'monR',label:'Second monitor',hint:'AI workflows',kind:'main',disc:'product',poly:R(1597,420,1763,605),dot:[1680,450],fx:glow('gRing',1680,500,145,130),act:()=>openCase('monR')},
+ {id:'tablet',label:'Shake Shack kiosk',hint:'Kiosk ordering work',kind:'main',disc:'product',poly:R(1694,560,1802,660),dot:[1748,588],fx:glow('gGreen',1748,612,110,85),act:()=>openCase('tablet')},
+ {id:'shelf',label:'Bookshelf',hint:'Roundtable, by subject',kind:'main',disc:'product',poly:R(1800,300,1915,955),dot:[1862,395],fx:glow('gWarm',1858,620,100,320),act:()=>openCase('shelf')},
+ {id:'lampS',label:'Lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(1840,480,1908,562),fx:glow('gWarm',1875,520,95,85),act:()=>lamp('lampS')},
+ {id:'speaker',label:'Speaker',hint:'Dusk: AI artist dashboard',kind:'main',disc:'product',poly:R(1824,680,1902,790),dot:[1862,735],fx:glow('gGreen',1862,738,95,85)+'<ellipse class="wave" cx="1862" cy="738" rx="52" ry="58"/><ellipse class="wave w2" cx="1862" cy="738" rx="52" ry="58"/>',act:()=>openProto(DUSK,'Dusk: AI artist dashboard')},
+ {id:'kiosk',label:'MenuSifu kiosk',hint:'Kiosk redesign for 6,000+ cafés',kind:'main',disc:'product',poly:[1365,915,1565,955,1560,1062,1500,1250,1420,1250,1372,1015],dot:[1465,985],fx:glow('gWarm',1465,985,130,95),act:()=>openProto(MENUSIFU,'MenuSifu kiosk redesign')},
+ {id:'wall',label:'Climbing wall',hint:'Climb up to the game room',kind:'main',disc:'paths',poly:[1915,100,2000,110,2000,965,1925,955],dot:[1958,330],fx:`<polygon points="1890,0 2000,0 2000,980 1900,980" fill="url(#gNeon)"/><rect x="1905" y="80" width="95" height="12" fill="#3dfcff" opacity=".6"/>`,act:()=>travel('game')},
+ {id:'bench',label:'Workbench',hint:'How this site was made',kind:'main',disc:'making',poly:R(810,780,1410,1145),dot:[1100,840],fx:glow('gWarm',1100,880,320,180),act:()=>openCase('bench')},
+ {id:'lampC',label:'Floor lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(345,955,428,1042),fx:glow('gWarm',385,995,115,100),act:()=>lamp('lampC')}
 ];
 const CASES={
  monL:['Shake Shack design system + internal AI tool','Product design','The kiosk design system and component token library, plus the internal AI tool I joined as founding designer.'],
@@ -324,9 +280,7 @@ function activate(h,on){
  document.body.classList.toggle('alive',active>0);
  if(h.id==='window')document.body.classList.toggle('win',on);
  if(h.id==='wall')document.body.classList.toggle('wall',on);
- if(h.id==='closet')document.body.classList.toggle('cl',on);
- if(h.id==='kiosk')document.body.classList.toggle('ks',on);
- if(h.id==='speaker')document.body.classList.toggle('spk',on);
+   if(h.id==='speaker')document.body.classList.toggle('spk',on);
  if(on){const b=h.g.getBBox(),p=svg.createSVGPoint();p.x=b.x+b.width/2;p.y=b.y;const s=p.matrixTransform(world.getScreenCTM());tip.innerHTML='';const t=document.createElement('b');t.textContent=h.label;const u=document.createElement('span');u.textContent=h.hint;tip.append(t,u);tip.style.left=Math.min(Math.max(s.x,120),innerWidth-120)+'px';tip.style.top=Math.max(s.y,70)+'px';tip.classList.add('on')}else tip.classList.remove('on');
 }
 /* chips */
@@ -338,7 +292,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  HS.forEach(h=>{const hit=filt&&h.disc===filt;h.m.classList.toggle('half',!!hit);h.d&&h.d.classList.toggle('dim',!!filt&&!hit)});
  document.body.classList.toggle('alive',!!filt||active>0)});
 /* eggs */
-const EGGS=['peg','photo','lampS','lampC'];let found=new Set();
+const EGGS=['peg','poem','catbed','lampS','lampC'];let found=new Set();
 try{found=new Set(JSON.parse(localStorage.getItem('eggs')||'[]'))}catch(e){}
 const eggTxt=()=>$('#eggCount').textContent=`Eggs ${found.size}/${EGGS.length}`;eggTxt();
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
@@ -348,33 +302,32 @@ const lamps={};function lamp(id){lamps[id]=!lamps[id];const h=HS.find(x=>x.id===
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const far=[],dust=[],bokeh=[];
 {
- for(let i=0;i<70;i++)far.push({x:rnd(0,2048),y:rnd(0,1152),r:rnd(.6,1.5),vx:rnd(-.05,.05),vy:rnd(-.08,-.02),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff1d8'},$('#farDust'))});
+ for(let i=0;i<70;i++)far.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.6,1.5),vx:rnd(-.05,.05),vy:rnd(-.08,-.02),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff1d8'},$('#farDust'))});
  for(let i=0;i<46;i++){const u=Math.random(),v=Math.random();dust.push({u,v,r:rnd(.8,2.6),s:rnd(.00015,.0005),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff3d6'},$('#dust'))})}
- for(let i=0;i<9;i++)bokeh.push({x:rnd(-100,2150),y:rnd(0,1200),r:rnd(16,42),vx:rnd(-.07,.07),vy:rnd(-.1,-.03),o:rnd(.08,.2),ph:rnd(0,6),c:mk('circle',{r:1,fill:'url(#gBokeh)'},$('#bokeh'))});
+ for(let i=0;i<9;i++)bokeh.push({x:rnd(-100,W+100),y:rnd(0,H),r:rnd(16,42),vx:rnd(-.07,.07),vy:rnd(-.1,-.03),o:rnd(.08,.2),ph:rnd(0,6),c:mk('circle',{r:1,fill:'url(#gBokeh)'},$('#bokeh'))});
 }
-const B=[[1000,60],[1300,20],[1860,900],[1450,1110]];
+const B=[[1005,70],[1300,30],[1880,1060],[1420,1200]];
 const lerp=(a,b,t)=>a+(b-a)*t;
 function beamPt(u,v){const ax=lerp(B[0][0],B[1][0],u),ay=lerp(B[0][1],B[1][1],u),bx=lerp(B[3][0],B[2][0],u),by=lerp(B[3][1],B[2][1],u);return[lerp(ax,bx,v),lerp(ay,by,v)]}
 /* parallax + a hint of perspective: the room tilts slightly toward the cursor, near things move more */
 let tx=0,ty=0,cx=0,cy=0,lastMove=-1e9;
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;lastMove=performance.now()});
-const kioskArt=$('#kioskArt'),farG=$('#farDust'),bokG=$('#bokeh');
+const farG=$('#farDust'),bokG=$('#bokeh');
 function frame(t){
  if(t-lastMove>4000){tx=Math.sin(t/5200)*.22;ty=Math.cos(t/7300)*.12}
  cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
- if(reduce){world.removeAttribute('transform');svg.style.transform='';kioskArt.removeAttribute('transform');$('#farDust').style.display=$('#dust').style.display=$('#bokeh').style.display='none';requestAnimationFrame(frame);return}
+ if(reduce){world.removeAttribute('transform');svg.style.transform='';$('#farDust').style.display=$('#dust').style.display=$('#bokeh').style.display='none';requestAnimationFrame(frame);return}
  $('#farDust').style.display=$('#dust').style.display=$('#bokeh').style.display='';
  {
-  world.setAttribute('transform',`translate(${1024-cx*26} ${576-cy*16}) scale(1.035) translate(-1024 -576)`);
+  world.setAttribute('transform',`translate(${1000-cx*26} ${627-cy*16}) scale(1.035) translate(-1000 -627)`);
   svg.style.transform=`perspective(1600px) rotateX(${(-cy*2.2).toFixed(3)}deg) rotateY(${(cx*3).toFixed(3)}deg) scale(1.05)`;
   farG.setAttribute('transform',`translate(${cx*10} ${cy*6})`);
-  kioskArt.setAttribute('transform',`translate(${-cx*12} ${-cy*7})`);
   bokG.setAttribute('transform',`translate(${-cx*60} ${-cy*36})`);
  }
  const lively=document.body.classList.contains('alive');
- far.forEach(d=>{d.x+=d.vx+Math.sin(t/3000+d.ph)*.05;d.y+=d.vy;if(d.y<-10){d.y=1160;d.x=rnd(0,2048)}if(d.x<-10)d.x=2058;if(d.x>2058)d.x=-10;d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.32:.2)*(.6+.4*Math.sin(t/900+d.ph)))});
+ far.forEach(d=>{d.x+=d.vx+Math.sin(t/3000+d.ph)*.05;d.y+=d.vy;if(d.y<-10){d.y=H+8;d.x=rnd(0,W)}if(d.x<-10)d.x=W+10;if(d.x>W+10)d.x=-10;d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.32:.2)*(.6+.4*Math.sin(t/900+d.ph)))});
  dust.forEach(d=>{d.v-=d.s*(lively?1.4:1);if(d.v<0)d.v+=1;const[x,y]=beamPt(d.u+Math.sin(t/2600+d.ph)*.04,d.v);d.c.setAttribute('cx',x);d.c.setAttribute('cy',y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.85:.5)*Math.sin(d.v*Math.PI)*(.7+.3*Math.sin(t/500+d.ph)))});
- bokeh.forEach(d=>{d.x+=d.vx;d.y+=d.vy;if(d.y<-60){d.y=1220;d.x=rnd(-100,2150)}d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',d.o*(.7+.3*Math.sin(t/2200+d.ph))*(lively?1.3:1))});
+ bokeh.forEach(d=>{d.x+=d.vx;d.y+=d.vy;if(d.y<-60){d.y=H+60;d.x=rnd(-100,W+100)}d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',d.o*(.7+.3*Math.sin(t/2200+d.ph))*(lively?1.3:1))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 /* modal */
@@ -399,7 +352,7 @@ function openArt(i){artI=i;const ov=modal('','');ov.querySelector('.panel').styl
  const s={x:r.left,y:r.top,w:r.width,h:r.height};place(el,s);crop(el,i,s.w,s.h);document.body.appendChild(el);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=target(i);place(el,t);crop(el,i,t.w,t.h)}));
  const bar=document.createElement('div');bar.className='artbar';bar.innerHTML=`<button class="chev" aria-label="Previous drawing">‹</button><span class="cap"></span><button class="chev" aria-label="Next drawing">›</button><button class="chev" aria-label="Close">×</button>`;document.body.appendChild(bar);
- const cap=()=>bar.querySelector('.cap').textContent=`${artI===7?'Landscape painting':'Drawing '+(artI+1)} of ${FR.length} · placeholder`;cap();
+ const cap=()=>bar.querySelector('.cap').textContent=`${ART[artI]} · ${artI+1} of ${FR.length}`;cap();
  const go=d=>{artI=(artI+d+FR.length)%FR.length;const t=target(artI);place(el,t);crop(el,artI,t.w,t.h);cap()};
  const b=bar.querySelectorAll('button');b[0].onclick=()=>go(-1);b[1].onclick=()=>go(1);b[2].onclick=close;b[1].focus();
  const k=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};addEventListener('keydown',k);onClose=()=>removeEventListener('keydown',k)}
