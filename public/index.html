@@ -66,6 +66,9 @@ body.spk .wave.w2{animation-delay:.7s}
 .protoWrap p{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.6;z-index:0;margin:0}
 .protoWrap iframe{position:relative;z-index:1}
 .ext{color:var(--ink);font-weight:600}
+.panel.full{width:min(1440px,100%);height:calc(100% - 8px);padding:0;overflow:hidden;background:#120c08}
+.panel.full .proto{height:100%;border-radius:20px}
+.panel.full .close{background:rgba(20,12,8,.8);z-index:2}
 @keyframes flick{50%{opacity:.75}}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:12px;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .25s;white-space:nowrap;font-size:14px}
 .tip.on{opacity:1}
@@ -314,7 +317,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function openCase(id){const[t,tag,body]=CASES[id];modal(`<span class="tag">${esc(tag)}</span><h2>${esc(t)}</h2><p>${esc(body)}</p><div class="ph">Hero image or prototype video</div><p class="sample">Sample text. The real case study goes here.</p>`)}
 /* Dusk prototype */
 const DUSK='https://www.figma.com/proto/PLFDMhnxTagie1HKAkwGiz/Dusk-Design-Challenge---Ezra-Xia?node-id=1-14&page-id=0%3A1&starting-point-node-id=1%3A14&scaling=scale-down-width&content-scaling=fixed';
-function openProto(){const ov=modal(`<span class="tag">Product design</span><h2>Dusk: AI artist dashboard</h2><p>A design challenge: an AI-powered dashboard that helps artists find performance opportunities and bookings. Click through the prototype below.</p><div class="protoWrap"><p>Loading the prototype…</p><iframe class="proto" title="Dusk design challenge prototype" src="${DUSK.replace('www.figma.com','embed.figma.com')}&embed-host=ezraxia" allowfullscreen loading="lazy"></iframe></div><a class="ext" href="${DUSK}" target="_blank" rel="noopener">Open full screen in Figma ↗</a>`);ov.querySelector('.panel').style.width='min(1180px,100%)'}
+function openProto(){const ov=modal(`<iframe class="proto" title="Dusk: AI artist dashboard, design challenge case study" src="${DUSK.replace('www.figma.com','embed.figma.com')}&hide-ui=1&embed-host=ezraxia" allowfullscreen></iframe>`,'full')}
 /* art comes forward */
 let artI=0;
 function crop(el,i,w,h){const f=FR[i],fw=f[2]-f[0],fh=f[3]-f[1],sx=w/fw,sy=h/fh;el.style.backgroundSize=`${W*sx}px ${H*sy}px`;el.style.backgroundPosition=`${-f[0]*sx}px ${-f[1]*sy}px`}
