@@ -70,10 +70,11 @@ body.spk .wave.w2{animation-delay:.7s}
 .protoWrap p{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.6;z-index:0;margin:0}
 .protoWrap iframe{position:relative;z-index:1}
 .ext{color:var(--ink);font-weight:600}
-.overlay.full{padding:0;background:#0d0906}
-.panel.full{width:100%;height:100%;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:#0d0906}
-.panel.full .proto{width:100%;height:100%;border-radius:0}
-.panel.full .close{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:44px;height:44px;background:rgba(13,9,6,.82);border-color:rgba(255,244,230,.35);color:#fff4e6;font-size:24px;z-index:5;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.overlay.full{padding:56px 72px;background:rgba(13,9,6,.72)}
+.panel.full{width:min(1400px,100%);height:100%;max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0d0906}
+.panel.full .proto{width:100%;height:100%;border-radius:0;display:block}
+.panel.full .close{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:44px;height:44px;background:rgba(13,9,6,.85);border-color:rgba(255,244,230,.35);color:#fff4e6;font-size:24px;z-index:5}
+@media (max-width:760px){.overlay.full{padding:60px 10px 10px}}
 @keyframes flick{50%{opacity:.75}}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:12px;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .25s;white-space:nowrap;font-size:14px}
 .tip.on{opacity:1}
@@ -135,7 +136,7 @@ body.spk .wave.w2{animation-delay:.7s}
 .phone{width:56px;height:96px;border:3px solid var(--ink);border-radius:12px;margin:0 auto;animation:turn 2.4s ease-in-out infinite}
 @keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (max-width:760px){.brand span{display:none}.bottom .pill{padding:7px 12px;min-height:36px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}body.win #squirrel{opacity:1;transform:translate(1110px,150px) scale(1.3)}body.wall #cat{opacity:1;transform:translate(1960px,320px) scale(1.3)}}
+body.still *{animation:none!important;transition-duration:.01ms!important}body.still.win #squirrel{opacity:1;transform:translate(1110px,150px) scale(1.3)}body.still.wall #cat{opacity:1;transform:translate(1960px,320px) scale(1.3)}
 </style>
 </head>
 <body>
@@ -227,7 +228,7 @@ body.spk .wave.w2{animation-delay:.7s}
 
 <div class="bar top">
   <div class="brand"><b>Ezra Xia</b><span>Studio test: workshop, closet, bathroom</span></div>
-  <button class="pill" id="skipBtn">Skip the tour</button>
+  <div style="display:flex;gap:8px"><button class="pill" id="motionBtn" aria-pressed="true">Motion on</button><button class="pill" id="skipBtn">Skip the tour</button></div>
 </div>
 <div class="bar bottom" id="chips" role="group" aria-label="Highlight by discipline"></div>
 <button class="pill" id="kitchen" aria-label="Go right to the kitchen">Kitchen →</button>
@@ -242,7 +243,9 @@ body.spk .wave.w2{animation-delay:.7s}
 <script>
 {
 const NS='http://www.w3.org/2000/svg',W=2048,H=1152;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{const m=localStorage.getItem('motion');if(m)reduce=m==='off'}catch(e){}
+document.body.classList.toggle('still',reduce);
 const R=(x,y,x2,y2)=>[x,y,x2,y,x2,y2,x,y2];
 const FR=[[1363,18,1433,130],[1443,75,1491,148],[1358,135,1398,210],[1403,150,1448,225],[1450,165,1493,240],[1428,240,1468,305],[1475,255,1518,322],[1503,120,1698,300],[1538,272,1583,342],[1610,295,1656,365],[1660,312,1706,382],[1711,250,1758,330]];
 const glow=(g,cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${g})"/>`;
@@ -322,7 +325,7 @@ const lamps={};function lamp(id){lamps[id]=!lamps[id];const h=HS.find(x=>x.id===
 /* dust: far motes across the room, bright motes in the sunbeam, soft bokeh close to the camera */
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const far=[],dust=[],bokeh=[];
-if(!reduce){
+{
  for(let i=0;i<70;i++)far.push({x:rnd(0,2048),y:rnd(0,1152),r:rnd(.6,1.5),vx:rnd(-.08,.08),vy:rnd(-.14,-.03),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff1d8'},$('#farDust'))});
  for(let i=0;i<46;i++){const u=Math.random(),v=Math.random();dust.push({u,v,r:rnd(.8,2.6),s:rnd(.0004,.0013),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff3d6'},$('#dust'))})}
  for(let i=0;i<9;i++)bokeh.push({x:rnd(-100,2150),y:rnd(0,1200),r:rnd(16,42),vx:rnd(-.12,.12),vy:rnd(-.18,-.05),o:rnd(.08,.2),ph:rnd(0,6),c:mk('circle',{r:1,fill:'url(#gBokeh)'},$('#bokeh'))});
@@ -337,7 +340,9 @@ const kioskArt=$('#kioskArt'),farG=$('#farDust'),bokG=$('#bokeh');
 function frame(t){
  if(t-lastMove>4000){tx=Math.sin(t/5200)*.22;ty=Math.cos(t/7300)*.12}
  cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
- if(!reduce){
+ if(reduce){world.removeAttribute('transform');svg.style.transform='';kioskArt.removeAttribute('transform');$('#farDust').style.display=$('#dust').style.display=$('#bokeh').style.display='none';requestAnimationFrame(frame);return}
+ $('#farDust').style.display=$('#dust').style.display=$('#bokeh').style.display='';
+ {
   world.setAttribute('transform',`translate(${1024-cx*26} ${576-cy*16}) scale(1.035) translate(-1024 -576)`);
   svg.style.transform=`perspective(1600px) rotateX(${(-cy*2.2).toFixed(3)}deg) rotateY(${(cx*3).toFixed(3)}deg) scale(1.05)`;
   farG.setAttribute('transform',`translate(${cx*10} ${cy*6})`);
@@ -361,7 +366,7 @@ function openCase(id){const[t,tag,body]=CASES[id];modal(`<span class="tag">${esc
 /* Dusk prototype */
 const DUSK='https://www.figma.com/proto/PLFDMhnxTagie1HKAkwGiz/Dusk-Design-Challenge---Ezra-Xia?node-id=1-14&page-id=0%3A1&starting-point-node-id=1%3A14&scaling=scale-down-width&content-scaling=fixed';
 const MENUSIFU='https://www.figma.com/proto/tmcIyRgve3XLQPWYPtGXS8/Portfofo?node-id=1-961&page-id=0%3A1&starting-point-node-id=1%3A961&scaling=scale-down-width&content-scaling=fixed';
-function openProto(url,title){modal(`<iframe class="proto" title="${esc(title)} case study" src="${url.replace('www.figma.com','embed.figma.com')}&hide-ui=1&embed-host=ezraxia" allowfullscreen></iframe>`,'full')}
+function openProto(url,title){modal(`<iframe class="proto" title="${esc(title)} case study" src="${url.replace('www.figma.com','embed.figma.com').replace('scaling=scale-down-width','scaling=fit-width')}&footer=false&hotspot-hints=false&device-frame=false&embed-host=ezraxia" allowfullscreen></iframe>`,'full')}
 /* art comes forward */
 let artI=0;
 function crop(el,i,w,h){const f=FR[i],fw=f[2]-f[0],fh=f[3]-f[1],sx=w/fw,sy=h/fh;el.style.backgroundSize=`${W*sx}px ${H*sy}px`;el.style.backgroundPosition=`${-f[0]*sx}px ${-f[1]*sy}px`}
@@ -418,6 +423,7 @@ function sheet(on){sh.classList.toggle('on',on);sh.setAttribute('aria-hidden',!o
 const grp=(t,list)=>`<h3>${t}</h3>`+list.map(h=>`<button class="item" data-id="${h.id}">${esc(h.label)}<span>${esc(h.hint)}</span></button>`).join('');
 sh.innerHTML=`<button class="close" aria-label="Close list" style="position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px">×</button><h2>All work</h2>`+grp('Case studies',HS.filter(h=>h.kind==='main'&&h.disc!=='paths'))+grp('Drawings',[HS.find(h=>h.id==='art0')])+grp('Rooms',HS.filter(h=>h.disc==='paths'))+`<button class="item" data-id="kitchen">Kitchen<span>Graphic design</span></button>`;
 sh.addEventListener('click',e=>{if(e.target.closest('.close'))return sheet(false);const b=e.target.closest('.item');if(!b)return;sheet(false);if(b.dataset.id==='kitchen')return travel('kitchen');HS.find(h=>h.id===b.dataset.id).act()});
+const mb=$('#motionBtn');const mset=()=>{mb.textContent=reduce?'Motion off':'Motion on';mb.setAttribute('aria-pressed',!reduce);document.body.classList.toggle('still',reduce)};mset();mb.onclick=()=>{reduce=!reduce;try{localStorage.setItem('motion',reduce?'off':'on')}catch(e){}mset()};
 $('#skipBtn').onclick=()=>sheet(true);$('#rotList').onclick=()=>sheet(true);
 }
 </script>
