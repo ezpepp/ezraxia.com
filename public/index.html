@@ -303,12 +303,13 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const far=[],dust=[],bokeh=[];
 {
  for(let i=0;i<70;i++)far.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.6,1.5),vx:rnd(-.05,.05),vy:rnd(-.08,-.02),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff1d8'},$('#farDust'))});
- for(let i=0;i<46;i++){const u=Math.random(),v=Math.random();dust.push({u,v,r:rnd(.8,2.6),s:rnd(.00015,.0005),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff3d6'},$('#dust'))})}
+ for(let i=0;i<46;i++){const u=Math.random(),v=Math.random();dust.push({b:0,u,v,r:rnd(.8,2.6),s:rnd(.00015,.0005),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff3d6'},$('#dust'))})}
+ for(let i=0;i<22;i++){const u=Math.random(),v=Math.random();dust.push({b:1,u,v,r:rnd(.7,2.2),s:rnd(.00018,.0005),ph:rnd(0,6),c:mk('circle',{r:1,fill:'#fff3d6'},$('#dust'))})}
  for(let i=0;i<9;i++)bokeh.push({x:rnd(-100,W+100),y:rnd(0,H),r:rnd(16,42),vx:rnd(-.07,.07),vy:rnd(-.1,-.03),o:rnd(.08,.2),ph:rnd(0,6),c:mk('circle',{r:1,fill:'url(#gBokeh)'},$('#bokeh'))});
 }
-const B=[[1005,70],[1300,30],[1880,1060],[1420,1200]];
+const BEAMS=[[[1005,70],[1300,30],[1880,1060],[1420,1200]],[[512,205],[590,200],[860,830],[690,850]]],B=BEAMS[0];
 const lerp=(a,b,t)=>a+(b-a)*t;
-function beamPt(u,v){const ax=lerp(B[0][0],B[1][0],u),ay=lerp(B[0][1],B[1][1],u),bx=lerp(B[3][0],B[2][0],u),by=lerp(B[3][1],B[2][1],u);return[lerp(ax,bx,v),lerp(ay,by,v)]}
+function beamPt(u,v,B=BEAMS[0]){const ax=lerp(B[0][0],B[1][0],u),ay=lerp(B[0][1],B[1][1],u),bx=lerp(B[3][0],B[2][0],u),by=lerp(B[3][1],B[2][1],u);return[lerp(ax,bx,v),lerp(ay,by,v)]}
 /* parallax + a hint of perspective: the room tilts slightly toward the cursor, near things move more */
 let tx=0,ty=0,cx=0,cy=0,lastMove=-1e9;
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;lastMove=performance.now()});
@@ -326,7 +327,7 @@ function frame(t){
  }
  const lively=document.body.classList.contains('alive');
  far.forEach(d=>{d.x+=d.vx+Math.sin(t/3000+d.ph)*.05;d.y+=d.vy;if(d.y<-10){d.y=H+8;d.x=rnd(0,W)}if(d.x<-10)d.x=W+10;if(d.x>W+10)d.x=-10;d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.32:.2)*(.6+.4*Math.sin(t/900+d.ph)))});
- dust.forEach(d=>{d.v-=d.s*(lively?1.4:1);if(d.v<0)d.v+=1;const[x,y]=beamPt(d.u+Math.sin(t/2600+d.ph)*.04,d.v);d.c.setAttribute('cx',x);d.c.setAttribute('cy',y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.85:.5)*Math.sin(d.v*Math.PI)*(.7+.3*Math.sin(t/500+d.ph)))});
+ dust.forEach(d=>{d.v-=d.s*(lively?1.4:1);if(d.v<0)d.v+=1;const[x,y]=beamPt(d.u+Math.sin(t/2600+d.ph)*.04,d.v,BEAMS[d.b]);d.c.setAttribute('cx',x);d.c.setAttribute('cy',y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',(lively?.85:.5)*Math.sin(d.v*Math.PI)*(.7+.3*Math.sin(t/500+d.ph)))});
  bokeh.forEach(d=>{d.x+=d.vx;d.y+=d.vy;if(d.y<-60){d.y=H+60;d.x=rnd(-100,W+100)}d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);d.c.setAttribute('r',d.r);d.c.setAttribute('opacity',d.o*(.7+.3*Math.sin(t/2200+d.ph))*(lively?1.3:1))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
