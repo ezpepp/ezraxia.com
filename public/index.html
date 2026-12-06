@@ -69,9 +69,10 @@ body.spk .wave.w2{animation-delay:.7s}
 .protoWrap p{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.6;z-index:0;margin:0}
 .protoWrap iframe{position:relative;z-index:1}
 .ext{color:var(--ink);font-weight:600}
-.panel.full{width:min(1440px,100%);height:calc(100% - 8px);padding:0;overflow:hidden;background:#120c08}
-.panel.full .proto{height:100%;border-radius:20px}
-.panel.full .close{background:rgba(20,12,8,.8);z-index:2}
+.overlay.full{padding:0;background:#0d0906}
+.panel.full{width:100%;height:100%;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:#0d0906}
+.panel.full .proto{width:100%;height:100%;border-radius:0}
+.panel.full .close{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:44px;height:44px;background:rgba(13,9,6,.82);border-color:rgba(255,244,230,.35);color:#fff4e6;font-size:24px;z-index:5;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @keyframes flick{50%{opacity:.75}}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:12px;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .25s;white-space:nowrap;font-size:14px}
 .tip.on{opacity:1}
@@ -330,7 +331,7 @@ function frame(t){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
 requestAnimationFrame(frame);
 /* modal */
 const root=$('#modalRoot');let lastFocus=null,onClose=null;
-function modal(html,cls=''){lastFocus=document.activeElement;root.innerHTML=`<div class="overlay" role="dialog" aria-modal="true"><div class="panel ${cls}">${html}<button class="close" aria-label="Close">×</button></div></div>`;
+function modal(html,cls=''){lastFocus=document.activeElement;root.innerHTML=`<div class="overlay ${cls}" role="dialog" aria-modal="true"><div class="panel ${cls}">${html}<button class="close" aria-label="Close">×</button></div></div>`;
  const ov=root.firstChild;ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.close'))close()});root.querySelector('.close').focus();return ov}
 function close(){onClose&&onClose();onClose=null;root.innerHTML='';document.querySelectorAll('.fly,.artbar').forEach(e=>e.remove());lastFocus&&lastFocus.focus&&lastFocus.focus()}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))sheet(false);else close();backTravel()}});
