@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--ink:#fff4e6;--glass:rgba(28,18,12,.72);--line:rgba(255,236,210,.18);--amber:#ffb547;--green:#2fb36d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#1b2426;color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+body{background:#000;color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 #stage{position:fixed;inset:0}
 #scene{width:100%;height:100%;display:block;touch-action:manipulation;transform-origin:50% 50%;will-change:transform}
@@ -172,7 +172,7 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
   <clipPath id="plants"><polygon points="1030,345 1085,333 1124,348 1128,402 1028,402"/><polygon points="1000,355 1062,370 1062,402 1000,402"/><polygon points="1183,330 1235,313 1268,333 1268,248 1300,228 1312,236 1312,404 1183,404"/></clipPath>
 </defs>
 <g id="world">
-  <image href="bg.jpg" x="-220" y="-110" width="2488" height="1372" preserveAspectRatio="none"/>
+  <rect x="-400" y="-300" width="2848" height="1752" fill="#000"/>
   <image href="dim.jpg" width="2048" height="1152"/>
   <image id="alive" href="lit.jpg" width="2048" height="1152"/>
   <image href="lit.jpg" width="2048" height="1152" mask="url(#litmask)"/>
