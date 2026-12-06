@@ -308,7 +308,7 @@ const R=(x,y,x2,y2)=>[x,y,x2,y,x2,y2,x,y2];
 const FR=[[1363,18,1433,130],[1443,75,1491,148],[1358,135,1398,210],[1403,150,1448,225],[1450,165,1493,240],[1428,240,1468,305],[1475,255,1518,322],[1503,120,1698,300],[1538,272,1583,342],[1610,295,1656,365],[1660,312,1706,382],[1711,250,1758,330]];
 const glow=(g,cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${g})"/>`;
 const HS=[
- {id:'closet',label:'Closet',hint:'Open my Parsons thesis',kind:'main',disc:'fashion',poly:R(40,200,500,950),dot:[270,460],fx:`<polygon points="65,250 470,250 470,640 65,640" fill="url(#gDown)"/>`,act:()=>openBook()},
+ {id:'closet',label:'Tessellation collection',hint:'Flip through my Parsons thesis',kind:'main',disc:'fashion',poly:[300,297,462,325,462,772,300,742],dot:[372,420],fx:`<polygon points="302,300 462,328 462,700 302,672" fill="url(#gDown)"/>`,act:()=>openBook()},
  {id:'bath',label:'Bathroom',hint:'Z Carpentry + my bathroom',kind:'main',disc:'interior',poly:R(510,110,840,790),dot:[700,330],fx:glow('gWarm',690,440,210,320),act:()=>openCase('bath')},
  {id:'peg',label:'Pegboard',hint:'My tools',kind:'egg',disc:'making',poly:R(855,110,1000,365),dot:[925,240],fx:glow('gWarm',928,240,110,150),act:()=>egg('peg','Egg found: every tool on this board has a story. Add yours here.')},
  {id:'printer',label:'3D printer',hint:'See models I printed',kind:'main',disc:'making',poly:R(880,355,1037,548),dot:[958,400],fx:glow('gOrange',958,450,120,105)+`<rect class="flick" x="962" y="450" width="26" height="40" fill="#ffcf6b" opacity=".55"/>`,act:()=>openModels()},
