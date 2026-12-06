@@ -52,9 +52,9 @@ body.wall #cat{animation:climb 3.2s ease-in-out infinite}
 @keyframes hop{0%{opacity:0;transform:translate(1070px,390px) scale(1.3)}12%{opacity:1}30%{transform:translate(1085px,300px) scale(1.3)}45%{transform:translate(1100px,240px) scale(1.3)}65%{transform:translate(1110px,150px) scale(1.3)}85%{opacity:1;transform:translate(1120px,60px) scale(1.3)}100%{opacity:0;transform:translate(1125px,0) scale(1.3)}}
 @keyframes climb{0%{opacity:0;transform:translate(1962px,900px) scale(1.3)}10%{opacity:1}50%{transform:translate(1958px,520px) scale(1.3)}85%{opacity:1;transform:translate(1964px,180px) scale(1.3)}100%{opacity:0;transform:translate(1964px,110px) scale(1.3)}}
 .flick{animation:flick 1.8s steps(2) infinite}
-#kioskArt{filter:brightness(.74) saturate(.85);transition:filter .5s}
-body.alive #kioskArt{filter:brightness(.88)}
-body.ks #kioskArt{filter:none}
+#kioskArt,#closetArt{filter:brightness(.74) saturate(.85);transition:filter .5s}
+body.alive #kioskArt,body.alive #closetArt{filter:brightness(.88)}
+body.ks #kioskArt,body.cl #closetArt{filter:none}
 #spkShade{opacity:.34;transition:opacity .5s}
 body.alive #spkShade{opacity:.18}
 body.spk #spkShade{opacity:0}
@@ -113,6 +113,7 @@ body.spk .wave.w2{animation-delay:.7s}
 .leaf.flip{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 10px 10px 0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#2a1c16;overflow:hidden}
 .face.back{transform:rotateY(180deg);border-radius:10px 0 0 10px}
+.face.photo{justify-content:flex-end}
 .face small{font-size:13px;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:8px;align-self:flex-start}
 .face h3{font:650 clamp(22px,3vw,34px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;color:#fff4e6}
 #models canvas{width:100%;height:min(52vh,420px);display:block;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#3a2a20,#160e0a);touch-action:none}
@@ -157,6 +158,10 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
   <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></linearGradient>
   <linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf" stop-opacity=".5"/><stop offset="1" stop-color="#ffb870" stop-opacity=".22"/></linearGradient>
   <clipPath id="winclip"><rect x="997" y="0" width="300" height="385"/></clipPath>
+  <pattern id="t_red" patternUnits="userSpaceOnUse" width="184" height="184"><image href="tex_red.jpg" width="184" height="184" preserveAspectRatio="none"/></pattern><pattern id="t_kimono" patternUnits="userSpaceOnUse" width="192" height="192"><image href="tex_kimono.jpg" width="192" height="192" preserveAspectRatio="none"/></pattern><pattern id="t_bw" patternUnits="userSpaceOnUse" width="160" height="160"><image href="tex_bw.jpg" width="160" height="160" preserveAspectRatio="none"/></pattern><pattern id="t_gown" patternUnits="userSpaceOnUse" width="220" height="220"><image href="tex_gown.jpg" width="220" height="220" preserveAspectRatio="none"/></pattern><linearGradient id="gCubby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a34"/><stop offset=".5" stop-color="#6e634a"/><stop offset="1" stop-color="#8d7656"/></linearGradient>
+  <linearGradient id="gCloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+  <clipPath id="cubby"><polygon points="300,297 462,325 462,772 300,742"/></clipPath>
+  <clipPath id="pouf"><path d="M284 662C288 646 318 640 344 640C372 640 398 646 402 662L401 774C390 784 300 784 288 774Z"/></clipPath>
   <clipPath id="sashClip"><polygon points="997,90 1300,30 1300,400 997,400"/></clipPath>
   <clipPath id="railL"><polygon points="1016,368 1150,364 1150,390 1016,396"/></clipPath>
   <clipPath id="railR"><polygon points="1165,370 1292,336 1292,358 1165,394"/></clipPath>
@@ -185,6 +190,45 @@ body.still *{animation:none!important;transition-duration:.01ms!important}body.s
       <rect x=".07" y=".05" width=".86" height=".01" fill="#8e9484" opacity=".8"/>
     </g></g>
     </g>
+  </g>
+  <g id="closetArt" aria-hidden="true">
+    <g clip-path="url(#cubby)">
+      <polygon points="296,294 466,322 466,776 296,746" fill="url(#gCubby)"/>
+      <polygon points="296,700 466,722 466,776 296,746" fill="#b48a58" opacity=".55"/>
+      <polygon points="296,294 466,322 466,350 296,318" fill="#000" opacity=".22"/>
+      <path d="M302 304L464 335" stroke="#3a2c20" stroke-width="4" stroke-linecap="round"/>
+      <path d="M302 303L464 334" stroke="#c9a46a" stroke-width="1.2" stroke-linecap="round"/>
+      <g transform="translate(436 327.5) scale(1.25 1.0)">
+      <path d="M-6 6C-2 3 2 3 6 6L17 14L23 44L30 250C36 330 48 390 58 420C46 434 30 430 18 438C4 432 -10 442 -24 436C-38 440 -52 430 -62 422C-48 390 -38 330 -32 250L-22 44L-17 14Z" fill="#000" opacity=".25" transform="translate(4 3)"/>
+      <path d="M-6 6C-2 3 2 3 6 6L17 14L23 44L30 250C36 330 48 390 58 420C46 434 30 430 18 438C4 432 -10 442 -24 436C-38 440 -52 430 -62 422C-48 390 -38 330 -32 250L-22 44L-17 14Z" fill="url(#t_gown)"/><path d="M-6 30L-14 420" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><path d="M8 30L18 420" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><path d="M-20 200L-32 410" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/>
+      <path d="M-6 6C-2 3 2 3 6 6L17 14L23 44L30 250C36 330 48 390 58 420C46 434 30 430 18 438C4 432 -10 442 -24 436C-38 440 -52 430 -62 422C-48 390 -38 330 -32 250L-22 44L-17 14Z" fill="url(#gCloth)"/>
+      <path d="M-6 6C-2 3 2 3 6 6L17 14L23 44L30 250C36 330 48 390 58 420C46 434 30 430 18 438C4 432 -10 442 -24 436C-38 440 -52 430 -62 422C-48 390 -38 330 -32 250L-22 44L-17 14Z" fill="none" stroke="#2b1d14" stroke-opacity=".8" stroke-width=".8"/>
+      <path d="M-15 10L0 2L15 10" fill="none" stroke="#8a5a32" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M0 2V-2a2.4 2.4 0 1 1 2.4 -2.4" fill="none" stroke="#3a2c20" stroke-width="1.1"/>
+    </g><g transform="translate(400 320.6) scale(1.5 1.5)">
+      <path d="M-5 6L5 6L13 12L15 40L12 48L23 104L-23 104L-12 48L-15 40L-13 12Z" fill="#000" opacity=".25" transform="translate(4 3)"/>
+      <path d="M-5 6L5 6L13 12L15 40L12 48L23 104L-23 104L-12 48L-15 40L-13 12Z" fill="url(#t_bw)"/><path d="M0 10L0 104" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><path d="M-14 48L14 48" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/>
+      <path d="M-5 6L5 6L13 12L15 40L12 48L23 104L-23 104L-12 48L-15 40L-13 12Z" fill="url(#gCloth)"/>
+      <path d="M-5 6L5 6L13 12L15 40L12 48L23 104L-23 104L-12 48L-15 40L-13 12Z" fill="none" stroke="#2b1d14" stroke-opacity=".8" stroke-width=".8"/>
+      <path d="M-15 10L0 2L15 10" fill="none" stroke="#8a5a32" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M0 2V-2a2.4 2.4 0 1 1 2.4 -2.4" fill="none" stroke="#3a2c20" stroke-width="1.1"/>
+    </g><g transform="translate(366 314.2) scale(1.45 1.5)">
+      <path d="M-7 7C-3 4 3 4 7 7L22 14L31 22L32 70L22 73L22 104L-22 104L-22 73L-32 70L-31 22L-22 14Z" fill="#000" opacity=".25" transform="translate(4 3)"/>
+      <path d="M-7 7C-3 4 3 4 7 7L22 14L31 22L32 70L22 73L22 104L-22 104L-22 73L-32 70L-31 22L-22 14Z" fill="url(#t_kimono)"/><path d="M-22 24L-22 72" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><path d="M22 24L22 72" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><path d="M0 14L0 104" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><rect x="-31.0" y="70" width="3.6" height="18" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/><rect x="-25.8" y="70" width="3.6" height="22" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/><rect x="-20.6" y="70" width="3.6" height="18" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/><rect x="-15.399999999999999" y="70" width="3.6" height="22" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/><rect x="12.0" y="72" width="3.6" height="18" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/><rect x="17.2" y="72" width="3.6" height="22" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/><rect x="22.4" y="72" width="3.6" height="18" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/><rect x="27.6" y="72" width="3.6" height="22" fill="#f2c230" stroke="#6b4a12" stroke-width=".5"/>
+      <path d="M-7 7C-3 4 3 4 7 7L22 14L31 22L32 70L22 73L22 104L-22 104L-22 73L-32 70L-31 22L-22 14Z" fill="url(#gCloth)"/>
+      <path d="M-7 7C-3 4 3 4 7 7L22 14L31 22L32 70L22 73L22 104L-22 104L-22 73L-32 70L-31 22L-22 14Z" fill="none" stroke="#2b1d14" stroke-opacity=".8" stroke-width=".8"/>
+      <path d="M-15 10L0 2L15 10" fill="none" stroke="#8a5a32" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M0 2V-2a2.4 2.4 0 1 1 2.4 -2.4" fill="none" stroke="#3a2c20" stroke-width="1.1"/>
+    </g><g transform="translate(330 307.3) scale(1.4 1.45)">
+      <path d="M-7 7C-3 4 3 4 7 7L19 13L26 26L27 96L21 98L20 118L-20 118L-21 98L-27 96L-26 26L-19 13Z" fill="#000" opacity=".25" transform="translate(4 3)"/>
+      <path d="M-7 7C-3 4 3 4 7 7L19 13L26 26L27 96L21 98L20 118L-20 118L-21 98L-27 96L-26 26L-19 13Z" fill="url(#t_red)"/><path d="M-21 30L-21 96" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><path d="M21 30L21 96" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/><path d="M0 20L0 118" stroke="#000" stroke-opacity=".2" stroke-width=".9" fill="none"/>
+      <path d="M-7 7C-3 4 3 4 7 7L19 13L26 26L27 96L21 98L20 118L-20 118L-21 98L-27 96L-26 26L-19 13Z" fill="url(#gCloth)"/>
+      <path d="M-7 7C-3 4 3 4 7 7L19 13L26 26L27 96L21 98L20 118L-20 118L-21 98L-27 96L-26 26L-19 13Z" fill="none" stroke="#2b1d14" stroke-opacity=".8" stroke-width=".8"/>
+      <path d="M-15 10L0 2L15 10" fill="none" stroke="#8a5a32" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M0 2V-2a2.4 2.4 0 1 1 2.4 -2.4" fill="none" stroke="#3a2c20" stroke-width="1.1"/>
+    </g>
+    </g>
+    <g clip-path="url(#pouf)"><image href="lit.jpg" width="2048" height="1152"/></g>
   </g>
   <g id="winFront" aria-hidden="true">
     <g clip-path="url(#railL)"><image href="lit.jpg" width="2048" height="1152" transform="translate(0 22)"/></g>
@@ -317,6 +361,7 @@ function activate(h,on){
  document.body.classList.toggle('alive',active>0);
  if(h.id==='window')document.body.classList.toggle('win',on);
  if(h.id==='wall')document.body.classList.toggle('wall',on);
+ if(h.id==='closet')document.body.classList.toggle('cl',on);
  if(h.id==='kiosk')document.body.classList.toggle('ks',on);
  if(h.id==='speaker')document.body.classList.toggle('spk',on);
  if(on){const b=h.g.getBBox(),p=svg.createSVGPoint();p.x=b.x+b.width/2;p.y=b.y;const s=p.matrixTransform(world.getScreenCTM());tip.innerHTML='';const t=document.createElement('b');t.textContent=h.label;const u=document.createElement('span');u.textContent=h.hint;tip.append(t,u);tip.style.left=Math.min(Math.max(s.x,120),innerWidth-120)+'px';tip.style.top=Math.max(s.y,70)+'px';tip.classList.add('on')}else tip.classList.remove('on');
@@ -397,10 +442,12 @@ function openArt(i){artI=i;const ov=modal('','');ov.querySelector('.panel').styl
  const k=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};addEventListener('keydown',k);onClose=()=>removeEventListener('keydown',k)}
 /* thesis book */
 function openBook(){
- const pats=['repeating-conic-gradient(#c94f3d 0 25%,#f2c79b 0 50%) 0 0/48px 48px','repeating-linear-gradient(60deg,#264b5d 0 18px,#e9d8b8 18px 36px)','repeating-conic-gradient(from 30deg,#7a3b69 0 16.6%,#f0b54e 0 33.3%) 0 0/60px 60px','repeating-radial-gradient(circle at 0 0,#1f6f5c 0 12px,#f4e3c7 12px 24px)','repeating-linear-gradient(-30deg,#d9663a 0 10px,#2b2a4c 10px 30px)','repeating-conic-gradient(#3b5b92 0 12.5%,#f6d6a8 0 25%) 0 0/44px 44px','repeating-linear-gradient(90deg,#8c2f39 0 12px,#f1d7b5 12px 24px)','repeating-conic-gradient(#111 0 25%,#eee 0 50%) 0 0/36px 36px'];
- const caps=[['Tessellation','Parsons thesis collection'],['Research','Pattern studies'],['Sketches','Silhouettes'],['Look 01','Placeholder'],['Look 02','Placeholder'],['Look 03','Placeholder'],['Runway','Placeholder'],['Credits','Placeholder']];
- let leaves='';for(let i=0;i<4;i++){const a=caps[i*2],b=caps[i*2+1];leaves+=`<div class="leaf" style="z-index:${4-i}" data-i="${i}"><div class="face" style="background:${pats[i*2]}"><h3>${a[0]}</h3><small>${a[1]}</small></div><div class="face back" style="background:${pats[i*2+1]}"><h3>${b[0]}</h3><small>${b[1]}</small></div></div>`}
- const ov=modal(`<span class="tag">Fashion</span><h2>Tessellation</h2><p>My Parsons thesis, as a flip book. Click a page or use the arrows.</p><div class="book">${leaves}</div><div class="nav"><button class="chev" id="bp" aria-label="Previous page">‹</button><span class="count" id="bc"></span><button class="chev" id="bn" aria-label="Next page">›</button></div><p class="sample">Sample pages. Your thesis spreads go here.</p>`);
+ const ph=(src,cap)=>`<div class="face photo" style="background:#f4f1ec url(${src}) center/contain no-repeat"><small>${cap}</small></div>`;
+ const F=[`<div class="face" style="background:repeating-conic-gradient(#c94f3d 0 25%,#f2c79b 0 50%) 0 0/48px 48px"><h3>Tessellation</h3><small>Parsons thesis collection</small></div>`,
+  ph('look1.jpg','Look 01'),ph('look2.jpg','Look 02'),ph('look3.jpg','Look 03'),ph('look4.jpg','Look 04'),
+  `<div class="face" style="background:repeating-linear-gradient(60deg,#264b5d 0 18px,#e9d8b8 18px 36px)"><h3>Full lineup</h3><small>More looks, accessories and research coming</small></div>`];
+ let leaves='';for(let i=0;i<3;i++)leaves+=`<div class="leaf" data-i="${i}">${F[i*2]}${F[i*2+1].replace('class="face','class="face back')}</div>`;
+ const ov=modal(`<span class="tag">Fashion</span><h2>Tessellation</h2><p>My Parsons thesis collection. Click a page or use the arrows.</p><div class="book">${leaves}</div><div class="nav"><button class="chev" id="bp" aria-label="Previous page">‹</button><span class="count" id="bc"></span><button class="chev" id="bn" aria-label="Next page">›</button></div>`);
  ov.querySelector('.panel').style.width='min(940px,100%)';
  let p=0;const L=[...ov.querySelectorAll('.leaf')];
  const draw=()=>{L.forEach((l,i)=>{l.classList.toggle('flip',i<p);l.style.zIndex=i<p?10+i:4-i});ov.querySelector('#bc').textContent=`${p+1} / ${L.length+1}`};draw();
