@@ -51,6 +51,9 @@ body.wall #cat{animation:climb 3.2s ease-in-out infinite}
 @keyframes hop{0%{opacity:0;transform:translate(1070px,390px) scale(1.3)}12%{opacity:1}30%{transform:translate(1085px,300px) scale(1.3)}45%{transform:translate(1100px,240px) scale(1.3)}65%{transform:translate(1110px,150px) scale(1.3)}85%{opacity:1;transform:translate(1120px,60px) scale(1.3)}100%{opacity:0;transform:translate(1125px,0) scale(1.3)}}
 @keyframes climb{0%{opacity:0;transform:translate(1962px,900px) scale(1.3)}10%{opacity:1}50%{transform:translate(1958px,520px) scale(1.3)}85%{opacity:1;transform:translate(1964px,180px) scale(1.3)}100%{opacity:0;transform:translate(1964px,110px) scale(1.3)}}
 .flick{animation:flick 1.8s steps(2) infinite}
+#kioskArt{filter:brightness(.74) saturate(.85);transition:filter .5s}
+body.alive #kioskArt{filter:brightness(.88)}
+body.ks #kioskArt{filter:none}
 #spkShade{opacity:.34;transition:opacity .5s}
 body.alive #spkShade{opacity:.18}
 body.spk #spkShade{opacity:0}
@@ -146,6 +149,7 @@ body.spk .wave.w2{animation-delay:.7s}
   <radialGradient id="gWarm"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
   <linearGradient id="gDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></linearGradient>
   <linearGradient id="gNeon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3df0" stop-opacity=".8"/><stop offset=".35" stop-color="#5b8cff" stop-opacity=".45"/><stop offset="1" stop-color="#3dfcff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gPole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc9be"/><stop offset=".45" stop-color="#fffdf8"/><stop offset="1" stop-color="#bdb6aa"/></linearGradient>
   <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></linearGradient>
   <linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf" stop-opacity=".5"/><stop offset="1" stop-color="#ffb870" stop-opacity=".22"/></linearGradient>
   <clipPath id="winclip"><rect x="997" y="0" width="300" height="385"/></clipPath>
@@ -184,6 +188,21 @@ body.spk .wave.w2{animation-delay:.7s}
       <circle cx=".5" cy=".955" r=".02" fill="#7dffbf"/>
     </g>
     <polygon id="spkShade" points="1803,614 1888,628 1888,730 1803,703" fill="#120a04"/>
+  </g>
+  <g id="kioskArt" aria-hidden="true">
+    <ellipse cx="1606" cy="1122" rx="92" ry="22" fill="#1a0f06" opacity=".32"/>
+    <ellipse cx="1575" cy="1117" rx="62" ry="20" fill="#b9b2a6"/>
+    <ellipse cx="1575" cy="1110" rx="62" ry="20" fill="#f3efe7"/>
+    <ellipse cx="1560" cy="1106" rx="34" ry="9" fill="#fffdf8" opacity=".8"/>
+    <rect x="1569" y="924" width="13" height="186" fill="url(#gPole)"/>
+    <ellipse cx="1575.5" cy="1109" rx="10" ry="3.5" fill="#d6d0c6"/>
+    <polygon points="1493,815 1500,820 1650,862 1643,857" fill="#fbf8f2"/>
+    <polygon points="1493,815 1500,820 1500,912 1493,907" fill="#b8b2a7"/>
+    <g transform="matrix(150 42 0 92 1500 820)">
+      <rect width="1" height="1" fill="#efebe3"/>
+      <image href="screen.jpg" x=".035" y=".055" width=".93" height=".89" preserveAspectRatio="none"/>
+      <polygon points=".035,.055 .45,.055 .2,.945 .035,.945" fill="#fff" opacity=".12"/>
+    </g>
   </g>
   <polygon id="beam" points="1000,60 1300,20 1860,900 1450,1110" fill="url(#gBeam)"/>
   <g id="fx"></g>
@@ -236,7 +255,8 @@ const HS=[
  {id:'tablet',label:'Shake Shack kiosk',hint:'Kiosk ordering work',kind:'main',disc:'product',poly:R(1678,500,1785,600),dot:[1731,520],fx:glow('gGreen',1731,550,110,85),act:()=>openCase('tablet')},
  {id:'shelf',label:'Bookshelf',hint:'Roundtable, by subject',kind:'main',disc:'product',poly:R(1788,260,1895,880),dot:[1840,330],fx:glow('gWarm',1842,600,100,300),act:()=>openCase('shelf')},
  {id:'lampS',label:'Lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(1828,422,1892,498),fx:glow('gWarm',1860,458,90,80),act:()=>lamp('lampS')},
- {id:'speaker',label:'Speaker',hint:'Dusk: AI artist dashboard',kind:'main',disc:'product',poly:[1803,614,1888,628,1888,730,1803,703],dot:[1846,664],fx:glow('gGreen',1846,668,95,85)+'<ellipse class="wave" cx="1846" cy="668" rx="52" ry="58"/><ellipse class="wave w2" cx="1846" cy="668" rx="52" ry="58"/>',act:()=>openProto()},
+ {id:'speaker',label:'Speaker',hint:'Dusk: AI artist dashboard',kind:'main',disc:'product',poly:[1803,614,1888,628,1888,730,1803,703],dot:[1846,664],fx:glow('gGreen',1846,668,95,85)+'<ellipse class="wave" cx="1846" cy="668" rx="52" ry="58"/><ellipse class="wave w2" cx="1846" cy="668" rx="52" ry="58"/>',act:()=>openProto(DUSK,'Dusk: AI artist dashboard')},
+ {id:'kiosk',label:'MenuSifu kiosk',hint:'Kiosk redesign for 6,000+ cafés',kind:'main',disc:'product',poly:[1488,810,1658,858,1658,962,1645,1140,1505,1140,1488,918],dot:[1575,884],fx:glow('gWarm',1575,888,120,90),act:()=>openProto(MENUSIFU,'MenuSifu kiosk redesign')},
  {id:'wall',label:'Climbing wall',hint:'Climb up to the game room',kind:'main',disc:'paths',poly:[1900,92,2024,112,2024,922,1916,905],dot:[1962,330],fx:`<polygon points="1875,0 2048,0 2048,950 1885,950" fill="url(#gNeon)"/><rect x="1890" y="72" width="150" height="12" fill="#3dfcff" opacity=".6"/>`,act:()=>travel('game')},
  {id:'bench',label:'Workbench',hint:'How this site was made',kind:'main',disc:'making',poly:R(815,700,1412,1092),dot:[1100,770],fx:glow('gWarm',1100,800,310,170),act:()=>openCase('bench')},
  {id:'lampC',label:'Floor lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(360,888,442,972),fx:glow('gWarm',401,930,110,95),act:()=>lamp('lampC')}
@@ -275,6 +295,7 @@ function activate(h,on){
  document.body.classList.toggle('alive',active>0);
  if(h.id==='window')document.body.classList.toggle('win',on);
  if(h.id==='wall')document.body.classList.toggle('wall',on);
+ if(h.id==='kiosk')document.body.classList.toggle('ks',on);
  if(h.id==='speaker')document.body.classList.toggle('spk',on);
  if(on){const b=h.g.getBBox(),p=svg.createSVGPoint();p.x=b.x+b.width/2;p.y=b.y;const s=p.matrixTransform(world.getScreenCTM());tip.innerHTML='';const t=document.createElement('b');t.textContent=h.label;const u=document.createElement('span');u.textContent=h.hint;tip.append(t,u);tip.style.left=Math.min(Math.max(s.x,120),innerWidth-120)+'px';tip.style.top=Math.max(s.y,70)+'px';tip.classList.add('on')}else tip.classList.remove('on');
 }
@@ -317,7 +338,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function openCase(id){const[t,tag,body]=CASES[id];modal(`<span class="tag">${esc(tag)}</span><h2>${esc(t)}</h2><p>${esc(body)}</p><div class="ph">Hero image or prototype video</div><p class="sample">Sample text. The real case study goes here.</p>`)}
 /* Dusk prototype */
 const DUSK='https://www.figma.com/proto/PLFDMhnxTagie1HKAkwGiz/Dusk-Design-Challenge---Ezra-Xia?node-id=1-14&page-id=0%3A1&starting-point-node-id=1%3A14&scaling=scale-down-width&content-scaling=fixed';
-function openProto(){const ov=modal(`<iframe class="proto" title="Dusk: AI artist dashboard, design challenge case study" src="${DUSK.replace('www.figma.com','embed.figma.com')}&hide-ui=1&embed-host=ezraxia" allowfullscreen></iframe>`,'full')}
+const MENUSIFU='https://www.figma.com/proto/tmcIyRgve3XLQPWYPtGXS8/Portfofo?node-id=1-961&page-id=0%3A1&starting-point-node-id=1%3A961&scaling=scale-down-width&content-scaling=fixed';
+function openProto(url,title){modal(`<iframe class="proto" title="${esc(title)} case study" src="${url.replace('www.figma.com','embed.figma.com')}&hide-ui=1&embed-host=ezraxia" allowfullscreen></iframe>`,'full')}
 /* art comes forward */
 let artI=0;
 function crop(el,i,w,h){const f=FR[i],fw=f[2]-f[0],fh=f[3]-f[1],sx=w/fw,sy=h/fh;el.style.backgroundSize=`${W*sx}px ${H*sy}px`;el.style.backgroundPosition=`${-f[0]*sx}px ${-f[1]*sy}px`}
