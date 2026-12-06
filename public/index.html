@@ -51,6 +51,21 @@ body.wall #cat{animation:climb 3.2s ease-in-out infinite}
 @keyframes hop{0%{opacity:0;transform:translate(1070px,390px) scale(1.3)}12%{opacity:1}30%{transform:translate(1085px,300px) scale(1.3)}45%{transform:translate(1100px,240px) scale(1.3)}65%{transform:translate(1110px,150px) scale(1.3)}85%{opacity:1;transform:translate(1120px,60px) scale(1.3)}100%{opacity:0;transform:translate(1125px,0) scale(1.3)}}
 @keyframes climb{0%{opacity:0;transform:translate(1962px,900px) scale(1.3)}10%{opacity:1}50%{transform:translate(1958px,520px) scale(1.3)}85%{opacity:1;transform:translate(1964px,180px) scale(1.3)}100%{opacity:0;transform:translate(1964px,110px) scale(1.3)}}
 .flick{animation:flick 1.8s steps(2) infinite}
+#spkShade{opacity:.34;transition:opacity .5s}
+body.alive #spkShade{opacity:.18}
+body.spk #spkShade{opacity:0}
+#woofer{transform-box:fill-box;transform-origin:center}
+body.spk #woofer{animation:thump .46s ease-in-out infinite}
+@keyframes thump{50%{transform:scale(1.09)}}
+.wave{fill:none;stroke:#7dffbf;stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0}
+body.spk .wave{animation:wave 1.4s ease-out infinite}
+body.spk .wave.w2{animation-delay:.7s}
+@keyframes wave{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.proto{width:100%;height:min(72vh,760px);border:0;border-radius:14px;background:#120c08;display:block}
+.protoWrap{position:relative;margin:14px 0 6px}
+.protoWrap p{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.6;z-index:0;margin:0}
+.protoWrap iframe{position:relative;z-index:1}
+.ext{color:var(--ink);font-weight:600}
 @keyframes flick{50%{opacity:.75}}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:12px;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .25s;white-space:nowrap;font-size:14px}
 .tip.on{opacity:1}
@@ -150,6 +165,23 @@ body.wall #cat{animation:climb 3.2s ease-in-out infinite}
     </g>
     <g id="sashMove"><image href="lit.jpg" width="2048" height="1152" clip-path="url(#sashclip)"/></g>
   </g>
+  <g id="speaker" aria-hidden="true">
+    <polygon points="1804,614 1888,628 1888,730 1804,703" fill="#6a6a55"/>
+    <polygon points="1804,614 1888,628 1888,640 1804,626" fill="#4c4c3d" opacity=".7"/>
+    <polygon points="1803,624 1812,631 1812,701 1803,694" fill="#5e3a20"/>
+    <polygon points="1803,624 1812,631 1869,647 1860,640" fill="#b98352"/>
+    <g transform="matrix(57 16 0 69 1812 631)">
+      <rect width="1" height="1" fill="#8f5a32"/>
+      <rect width="1" height=".035" fill="#cf9a68"/>
+      <rect x=".1" y=".08" width=".8" height=".84" fill="#2b2724"/>
+      <circle cx=".5" cy=".27" r=".13" fill="#4a433c"/>
+      <circle cx=".5" cy=".27" r=".09" fill="#171411"/>
+      <circle cx=".47" cy=".24" r=".025" fill="#8d847a"/>
+      <g id="woofer"><circle cx=".5" cy=".63" r=".26" fill="#4a433c"/><circle cx=".5" cy=".63" r=".21" fill="#171411"/><circle cx=".5" cy=".63" r=".075" fill="#3d3630"/><circle cx=".47" cy=".6" r=".03" fill="#8d847a"/></g>
+      <circle cx=".5" cy=".955" r=".02" fill="#7dffbf"/>
+    </g>
+    <polygon id="spkShade" points="1803,614 1888,628 1888,730 1803,703" fill="#120a04"/>
+  </g>
   <polygon id="beam" points="1000,60 1300,20 1860,900 1450,1110" fill="url(#gBeam)"/>
   <g id="fx"></g>
   <g id="dust"></g>
@@ -196,11 +228,12 @@ const HS=[
  {id:'photo',label:'Team photo',hint:'Who are these people?',kind:'egg',disc:'life',poly:R(1503,25,1698,118),dot:[1600,60],fx:glow('gWarm',1600,70,130,70),act:()=>egg('photo','Egg found: the story behind this photo goes here.')},
  ...FR.map((f,i)=>({id:'art'+i,label:i===7?'Landscape painting':'Drawing '+(i+1),hint:'Click to bring it forward',kind:i?'none':'egg',disc:'illustration',poly:R(...f),dot:i?null:[1398,60],fx:glow('gWarm',(f[0]+f[2])/2,f[1]+6,(f[2]-f[0])*.9,(f[3]-f[1])*.7),act:()=>openArt(i)})),
  {id:'monL',label:'Main monitor',hint:'Shake Shack design system + AI tool',kind:'main',disc:'product',poly:R(1418,310,1593,470),dot:[1505,335],fx:glow('gRing',1505,392,160,140),act:()=>openCase('monL')},
- {id:'laptop',label:'Laptop',hint:'Dusk AI dashboard',kind:'main',disc:'product',poly:R(1333,400,1433,498),dot:[1383,425],fx:glow('gRing',1383,448,90,78),act:()=>openCase('laptop')},
+ {id:'laptop',label:'Laptop',hint:'Next case study, coming soon',kind:'main',disc:'product',poly:R(1333,400,1433,498),dot:[1383,425],fx:glow('gRing',1383,448,90,78),act:()=>openCase('laptop')},
  {id:'monR',label:'Second monitor',hint:'AI workflows',kind:'main',disc:'product',poly:R(1593,365,1750,510),dot:[1672,390],fx:glow('gRing',1672,438,140,125),act:()=>openCase('monR')},
  {id:'tablet',label:'Shake Shack kiosk',hint:'Kiosk ordering work',kind:'main',disc:'product',poly:R(1678,500,1785,600),dot:[1731,520],fx:glow('gGreen',1731,550,110,85),act:()=>openCase('tablet')},
- {id:'shelf',label:'Bookshelf',hint:'Roundtable, by subject',kind:'main',disc:'product',poly:R(1788,260,1895,880),dot:[1840,660],fx:glow('gWarm',1842,600,100,300),act:()=>openCase('shelf')},
+ {id:'shelf',label:'Bookshelf',hint:'Roundtable, by subject',kind:'main',disc:'product',poly:R(1788,260,1895,880),dot:[1840,330],fx:glow('gWarm',1842,600,100,300),act:()=>openCase('shelf')},
  {id:'lampS',label:'Lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(1828,422,1892,498),fx:glow('gWarm',1860,458,90,80),act:()=>lamp('lampS')},
+ {id:'speaker',label:'Speaker',hint:'Dusk: AI artist dashboard',kind:'main',disc:'product',poly:[1803,614,1888,628,1888,730,1803,703],dot:[1846,664],fx:glow('gGreen',1846,668,95,85)+'<ellipse class="wave" cx="1846" cy="668" rx="52" ry="58"/><ellipse class="wave w2" cx="1846" cy="668" rx="52" ry="58"/>',act:()=>openProto()},
  {id:'wall',label:'Climbing wall',hint:'Climb up to the game room',kind:'main',disc:'paths',poly:[1900,92,2024,112,2024,922,1916,905],dot:[1962,330],fx:`<polygon points="1875,0 2048,0 2048,950 1885,950" fill="url(#gNeon)"/><rect x="1890" y="72" width="150" height="12" fill="#3dfcff" opacity=".6"/>`,act:()=>travel('game')},
  {id:'bench',label:'Workbench',hint:'How this site was made',kind:'main',disc:'making',poly:R(815,700,1412,1092),dot:[1100,770],fx:glow('gWarm',1100,800,310,170),act:()=>openCase('bench')},
  {id:'lampC',label:'Floor lamp',hint:'Click to switch',kind:'egg',disc:'life',poly:R(360,888,442,972),fx:glow('gWarm',401,930,110,95),act:()=>lamp('lampC')}
@@ -208,7 +241,7 @@ const HS=[
 const CASES={
  monL:['Shake Shack design system + internal AI tool','Product design','The kiosk design system and component token library, plus the internal AI tool I joined as founding designer.'],
  monR:['AI workflows at Shake Shack','Product design','How I brought AI into the design team’s everyday work, from prompts to Figma agents.'],
- laptop:['Dusk: AI artist dashboard','Product design','A dashboard that helps artists find performance opportunities and bookings.'],
+ laptop:['Next case study','Product design','This screen is saved for the next project.'],
  tablet:['Shake Shack kiosk','Product design','Kiosk ordering: checkout, product pages and upsell moments, tested with real guests.'],
  shelf:['Roundtable','Product design','A non-profit education platform connecting expert educators with hobbyists. Each book on the shelf is a subject; the case study covers search and the design system.'],
  bench:['Making this website','Making-of','The blueprints, prompts and versions behind this studio, built with AI. Rolling credits at the end.'],
@@ -239,6 +272,7 @@ function activate(h,on){
  document.body.classList.toggle('alive',active>0);
  if(h.id==='window')document.body.classList.toggle('win',on);
  if(h.id==='wall')document.body.classList.toggle('wall',on);
+ if(h.id==='speaker')document.body.classList.toggle('spk',on);
  if(on){const b=h.g.getBBox(),p=svg.createSVGPoint();p.x=b.x+b.width/2;p.y=b.y;const s=p.matrixTransform(world.getScreenCTM());tip.innerHTML='';const t=document.createElement('b');t.textContent=h.label;const u=document.createElement('span');u.textContent=h.hint;tip.append(t,u);tip.style.left=Math.min(Math.max(s.x,120),innerWidth-120)+'px';tip.style.top=Math.max(s.y,70)+'px';tip.classList.add('on')}else tip.classList.remove('on');
 }
 /* chips */
@@ -278,6 +312,9 @@ function close(){onClose&&onClose();onClose=null;root.innerHTML='';document.quer
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))sheet(false);else close();backTravel()}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function openCase(id){const[t,tag,body]=CASES[id];modal(`<span class="tag">${esc(tag)}</span><h2>${esc(t)}</h2><p>${esc(body)}</p><div class="ph">Hero image or prototype video</div><p class="sample">Sample text. The real case study goes here.</p>`)}
+/* Dusk prototype */
+const DUSK='https://www.figma.com/proto/PLFDMhnxTagie1HKAkwGiz/Dusk-Design-Challenge---Ezra-Xia?node-id=1-14&page-id=0%3A1&starting-point-node-id=1%3A14&scaling=scale-down-width&content-scaling=fixed';
+function openProto(){const ov=modal(`<span class="tag">Product design</span><h2>Dusk: AI artist dashboard</h2><p>A design challenge: an AI-powered dashboard that helps artists find performance opportunities and bookings. Click through the prototype below.</p><div class="protoWrap"><p>Loading the prototype…</p><iframe class="proto" title="Dusk design challenge prototype" src="${DUSK.replace('www.figma.com','embed.figma.com')}&embed-host=ezraxia" allowfullscreen loading="lazy"></iframe></div><a class="ext" href="${DUSK}" target="_blank" rel="noopener">Open full screen in Figma ↗</a>`);ov.querySelector('.panel').style.width='min(1180px,100%)'}
 /* art comes forward */
 let artI=0;
 function crop(el,i,w,h){const f=FR[i],fw=f[2]-f[0],fh=f[3]-f[1],sx=w/fw,sy=h/fh;el.style.backgroundSize=`${W*sx}px ${H*sy}px`;el.style.backgroundPosition=`${-f[0]*sx}px ${-f[1]*sy}px`}
