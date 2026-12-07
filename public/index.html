@@ -226,7 +226,7 @@ const FR=[[1373,108,1421,262],[1432,103,1500,213],[1510,90,1712,206],[1446,213,1
 const ART=['Lucky banner','Tessellation study','Parade painting','Tessellation tile','Vest sketch','Floral print','Great Wave study','Poster','Night painting'];
 const glow=(g,cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${g})"/>`;
 const HS=[
- {id:'closet',label:'Tessellation collection',hint:'Flip through my Parsons thesis',kind:'main',disc:'fashion',poly:[252,350,450,395,450,830,252,800],dot:[352,480],fx:`<polygon points="254,352 448,397 448,620 254,590" fill="url(#gDown)" opacity=".38"/>`,act:()=>openBook()},
+ {id:'closet',label:'Tessellation collection',hint:'Flip through my Parsons thesis',kind:'main',disc:'fashion',poly:[252,350,450,395,450,830,252,800],reveal:[45,300,456,200,456,842,362,866,352,1012,45,1008],dot:[352,480],fx:'',act:()=>openBook()},
  {id:'catbed',label:'Cat bed',hint:'Whose bed is this?',kind:'egg',disc:'life',poly:R(258,665,410,848),dot:[334,700],fx:glow('gWarm',334,760,95,90),act:()=>egg('catbed','Egg found: this pumpkin bed belongs to the cats. Io, Spike, Twig, Junior and Peach have all napped in a spot like this.')},
  {id:'bath',label:'Bathroom',hint:'Z Carpentry + my bathroom',kind:'main',disc:'interior',poly:R(500,150,850,860),dot:[690,320],fx:`<ellipse cx="550" cy="315" rx="80" ry="140" fill="url(#gWarm)"/><polygon points="588,205 590,425 850,820 700,840" fill="url(#gShaft)"/><polygon points="610,740 760,720 850,810 690,840" fill="#fff2d2" opacity=".2"/><polygon points="512,205 588,200 588,425 512,428" fill="url(#gPane)"/>`,act:()=>openCase('bath')},
  {id:'peg',label:'Pegboard',hint:'My tools',kind:'egg',disc:'making',poly:R(845,170,1000,420),dot:[920,250],fx:glow('gWarm',922,290,110,150),act:()=>egg('peg','Egg found: every tool on this board has a story. Add yours here.')},
@@ -262,7 +262,7 @@ const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 const pts=p=>p.join(' ');
 /* build */
 HS.forEach(h=>{
- h.m=mk('polygon',{points:pts(h.poly),fill:'#fff',class:'m'},$('#maskg'));
+ h.m=mk('polygon',{points:pts(h.reveal||h.poly),fill:'#fff',class:'m'},$('#maskg'));
  h.f=mk('g',{class:'fx'},$('#fx'));h.f.innerHTML=h.fx||'';
  h.g=mk('g',{class:'hit',tabindex:0,role:'button','aria-label':h.label+': '+h.hint},$('#hits'));
  mk('polygon',{points:pts(h.poly)},h.g);
